@@ -350,7 +350,7 @@ body.lb-lock{overflow:hidden}
       <a href="#top" class="on">Home</a>
       <a href="#about">About</a>
       <a href="#work">Portfolio</a>
-      <a href="#luts">LUTs</a>
+      <a href="#luts">Shop</a>
       <a href="#masterclass">Masterclass</a>
       <button class="cartbtn" type="button" aria-label="Cart"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.5l2.2 10.2a1 1 0 0 0 1 .8h8.4a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg><span class="cc" hidden>0</span></button>
       <div class="tt"><button type="button" id="themebtn" aria-label="Switch between light and dark mode" title="Light / dark"><span class="i-sun"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="i-moon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></span></button></div>
@@ -733,7 +733,7 @@ body.lb-lock{overflow:hidden}
 <footer class="foot">
   <div class="cols">
     <div><p class="lead">Photographer, colourist and teacher.</p><span class="mono" style="font-size:13px;opacity:.8">Email address goes here</span></div>
-    <div><h4>Pages</h4><a href="#top">Home</a><a href="#about">About</a><a href="#work">Portfolio</a><a href="#luts">LUTs</a><a href="#masterclass">Masterclass</a><a href="#contact">Contact</a></div>
+    <div><h4>Pages</h4><a href="#top">Home</a><a href="#about">About</a><a href="#work">Portfolio</a><a href="#luts">Shop</a><a href="#masterclass">Masterclass</a><a href="#contact">Contact</a></div>
     <div><h4>Shop</h4><div class="fproj"></div></div>
     <div><h4>Elsewhere</h4><a href="#contact">Instagram</a><a href="#contact">TikTok</a><a href="#contact">YouTube</a></div>
   </div>
@@ -779,7 +779,7 @@ const NWU={"series-lee":"8sG4We5omWi6Zrpq2AkWbh","series-krys":"WMCn7ZkaW5kgFfXK
 const NW=s=>NWU[s]?`href="https://claude.ai/artifact/${NWU[s]}" target="_blank" rel="noopener"`:`href="#${s}"`;
 const LST=document.querySelector(".list");if(LST)LST.innerHTML=(window.ORD=((r,i)=>[...r.slice(0,2),...i,{s:"series-krys",n:"KRYS",t:"Studio portrait",y:"2026",bg:"#222"},{s:"series-joy",n:"JOY",t:"Fashion editorial",y:"2026",bg:"#222"},{s:"series-francis",n:"Francis",t:"Portrait series",y:"2026",bg:"#222"},...r.slice(2)])(series.filter(x=>x.s!=="series-isabella"),series.filter(x=>x.s==="series-isabella")),window.ORD.forEach((x,i)=>{const d=document.querySelector('.view[data-v="'+x.s+'"] .pg-meta div:last-child dd');if(d)d.textContent=String(i+1).padStart(2,'0')+' of '+String(window.ORD.length).padStart(2,'0')}),window.ORD).map((p,i)=>`<li class="item" style="--d:${i*110}ms"><a class="card" ${NW(p.s)}><span class="thumb"><i style="${TH[p.s]?'background:url('+TH[p.s]+') 50% 35%/cover':'background:'+p.bg}"></i></span><span><h3 class="cap">${p.n}</h3><span class="sub mono">${p.t} · ${p.y}</span></span><span class="arrow"><span>→</span></span></a></li>`).join("");
 const WG=document.querySelector(".wgrid");
-if(WG)WG.innerHTML=window.ORD.map((p,i)=>`<a class="wk rv" ${NW(p.s)} style="transition-delay:${(i%3)*110}ms"><span class="wk-img"><i style="${TH[p.s]?'background:url('+TH[p.s]+') 50% 35%/cover':'background:'+p.bg}"></i></span><span class="wk-t"><b class="cap">${p.n}</b><span class="mono">${p.t} · ${p.y}</span></span><span class="wk-n mono">${pad(i)}</span></a>`).join("");
+if(WG)WG.innerHTML=window.ORD.map((p,i)=>`<a class="wk rv" ${NW(p.s)} style="transition-delay:${(i%3)*110}ms"><span class="wk-img"><i style="${TH[p.s]?'background:url('+TH[p.s]+') 50% 35%/cover':'background:'+p.bg}"></i></span><span class="wk-t"><b class="cap">${p.n}</b><span class="mono">${p.t} · ${p.y}</span></span></a>`).join("");
 const GRD=document.querySelector(".grid");if(GRD)GRD.innerHTML=luts.map(l=>`<article class="lut rv" style="transition-delay:${(luts.indexOf(l)%3)*110}ms"><div class="ba" data-ba><div class="img" style="background:${scene}"></div><div class="img after" style="background:${scene};filter:${l.f}"></div><span class="h"></span><span class="tag t1">Before</span><span class="tag t2">After</span></div><div class="lut-b"><h3 class="cap">${l.n}</h3><span class="sub mono">${l.d}</span><div class="buy"><span class="price">${money(l.p)}</span><button class="pill sm" type="button" data-add="${l.id}">Add to cart</button></div></div></article>`).join("");
 document.querySelector(".fproj").innerHTML=luts.map(l=>`<a href="#luts">${l.n}</a>`).join("")+`<a href="#masterclass">Masterclass</a>`;
 
